@@ -16,7 +16,7 @@ import PhotoModal, { PhotoDetails } from "@/components/ui/PhotoModal";
 import ThemeSwitcherModal from "@/components/ui/ThemeSwitcherModal";
 import Toast, { ToastMessage } from "@/components/ui/Toast";
 import ScrollAvatar from "@/components/ui/ScrollAvatar";
-import { AgenticSection } from "@/components/ui/AgenticBuild";
+import { AgenticSlot, AgenticBuildHUD } from "@/components/ui/AgenticBuild";
 import { featuredProjects } from "@/lib/projects-data";
 import { usePortfolioTheme } from "@/components/ui/ThemeProvider";
 import { motion, AnimatePresence } from "framer-motion";
@@ -156,13 +156,10 @@ export default function Home() {
 
       <main className="relative z-10">
         {/* Creative Mints Isometric Studio Hero */}
-        <AgenticSection label="HeroStudio" immediate durationMs={1550} cursorCount={4}>
-          <HeroSection onOpenResume={() => setResumeModalOpen(true)} />
-        </AgenticSection>
+        <HeroSection onOpenResume={() => setResumeModalOpen(true)} />
 
         {/* Featured Projects Showcase */}
-        <AgenticSection label="SelectedWorks" durationMs={980} cursorCount={4}>
-          <section id="work" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <section id="work" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
             <div>
               <div className="inline-flex items-center gap-2 text-[11px] font-mono-tech font-bold uppercase tracking-[0.16em] mb-3 px-3.5 py-1.5 rounded-full neo-pill">
@@ -208,49 +205,49 @@ export default function Home() {
             </AnimatePresence>
           </motion.div>
         </section>
-        </AgenticSection>
 
         {/* Technical Matrix & Credentials */}
-        <AgenticSection label="TechnicalMatrix" durationMs={920} cursorCount={3}>
-          <BentoGrid />
-        </AgenticSection>
+        <BentoGrid />
 
         {/* Systems Terminal & Interactive Topology */}
-        <AgenticSection label="CiscoTopology" durationMs={980} cursorCount={4}>
-          <section id="terminal" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h2 className="text-4xl sm:text-5xl font-display font-extrabold uppercase tracking-tight">
-                  Network Terminal &amp; Topology
-                </h2>
-                <p className="mt-3 text-base max-w-[60ch]" style={{ color: "var(--theme-muted)" }}>
-                  Run live probes against the network edge, inspect HSRP gateway redundancy, or explore the interactive Cisco topology below.
-                </p>
-              </div>
-
-              <div className="px-4 py-2 rounded-full neo-console text-xs font-mono-tech flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Active Edge Node: Lagos</span>
-              </div>
+        <section id="terminal" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-4xl sm:text-5xl font-display font-extrabold uppercase tracking-tight">
+                Network Terminal &amp; Topology
+              </h2>
+              <p className="mt-3 text-base max-w-[60ch]" style={{ color: "var(--theme-muted)" }}>
+                Run live probes against the network edge, inspect HSRP gateway redundancy, or explore the interactive Cisco topology below.
+              </p>
             </div>
 
+            <div className="px-4 py-2 rounded-full neo-console text-xs font-mono-tech flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>Active Edge Node: Lagos</span>
+            </div>
+          </div>
+
+          <AgenticSlot label="CiscoTopology" agent="systems" dragDurationMs={620} roundedClass="rounded-3xl">
             <CiscoTopologyViewer />
+          </AgenticSlot>
+          <AgenticSlot label="NetworkTerminal" agent="layout" delayMs={160} dragDurationMs={580} roundedClass="rounded-3xl">
             <TerminalViewer />
-          </section>
-        </AgenticSection>
+          </AgenticSlot>
+        </section>
 
         {/* Experience & Academic Track */}
-        <AgenticSection label="Experience" durationMs={900} cursorCount={3}>
-          <ExperienceSection />
-        </AgenticSection>
+        <ExperienceSection />
 
         {/* Contact Section */}
-        <AgenticSection label="Contact" durationMs={900} cursorCount={3}>
+        <AgenticSlot label="ContactHub" agent="style" dragDurationMs={580} roundedClass="rounded-3xl">
           <ContactSection />
-        </AgenticSection>
+        </AgenticSlot>
       </main>
 
       <Footer />
+
+      {/* Live Agentic Build Bottom HUD */}
+      <AgenticBuildHUD />
 
       {/* Global Command Palette (Cmd+K) */}
       <CommandPalette
