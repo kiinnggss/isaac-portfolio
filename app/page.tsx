@@ -16,7 +16,11 @@ import PhotoModal, { PhotoDetails } from "@/components/ui/PhotoModal";
 import ThemeSwitcherModal from "@/components/ui/ThemeSwitcherModal";
 import Toast, { ToastMessage } from "@/components/ui/Toast";
 import ScrollAvatar from "@/components/ui/ScrollAvatar";
-import { AgenticSlot, AgenticBuildHUD } from "@/components/ui/AgenticBuild";
+import {
+  AgenticSlot,
+  AgenticBuildHUD,
+  AgenticBackgroundPainter,
+} from "@/components/ui/AgenticBuild";
 import { featuredProjects } from "@/lib/projects-data";
 import { usePortfolioTheme } from "@/components/ui/ThemeProvider";
 import { motion, AnimatePresence } from "framer-motion";
@@ -142,6 +146,9 @@ export default function Home() {
         color: "var(--theme-ink)",
       }}
     >
+      {/* Full-viewport real-time background color painter */}
+      <AgenticBackgroundPainter />
+
       {/* Global Navigation */}
       <Navbar
         onOpenResume={() => setResumeModalOpen(true)}

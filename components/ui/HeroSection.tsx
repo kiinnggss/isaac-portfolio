@@ -25,11 +25,12 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
     >
       {/* Creative Mints Editorial Isometric Hero Card */}
       <AgenticSlot
-        label="HeroFrame"
+        label="HeroFrame · coral"
         agent="layout"
+        secondaryAgent="theme"
         immediate
-        delayMs={80}
-        dragDurationMs={640}
+        delayMs={420}
+        dragDurationMs={760}
         roundedClass="rounded-[32px]"
       >
         <div
@@ -50,9 +51,9 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
             </div>
 
             <h1 className="font-display font-extrabold text-6xl sm:text-7xl lg:text-[86px] tracking-tight leading-[0.88] uppercase">
-              <AgenticTypewriter text="GBODIMOWO" speedMs={42} startDelayMs={680} />
+              <AgenticTypewriter text="GBODIMOWO" speedMs={46} startDelayMs={1150} />
               <br />
-              <AgenticTypewriter text="ISAAC" speedMs={48} startDelayMs={1080} />
+              <AgenticTypewriter text="ISAAC" speedMs={52} startDelayMs={1600} />
             </h1>
 
             <p className="text-sm sm:text-base leading-relaxed font-medium opacity-95 max-w-lg pt-1">
@@ -108,9 +109,10 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
             <AgenticSlot
               label="IsometricStudio"
               agent="systems"
+              secondaryAgent="style"
               immediate
-              delayMs={760}
-              dragDurationMs={600}
+              delayMs={980}
+              dragDurationMs={680}
               roundedClass="rounded-2xl"
               className="w-full"
             >
@@ -126,9 +128,10 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
         <AgenticSlot
           label="ProfileCard"
           agent="style"
+          secondaryAgent="copy"
           immediate
-          delayMs={1280}
-          dragDurationMs={540}
+          delayMs={1480}
+          dragDurationMs={620}
           roundedClass="rounded-2xl"
           className="lg:col-span-6"
         >
