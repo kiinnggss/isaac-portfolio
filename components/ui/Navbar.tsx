@@ -11,7 +11,6 @@ import {
   Palette,
 } from "lucide-react";
 import { usePortfolioTheme } from "@/components/ui/ThemeProvider";
-import { AgenticSlot } from "@/components/ui/AgenticBuild";
 
 interface NavbarProps {
   onOpenResume?: () => void;
@@ -35,16 +34,7 @@ export default function Navbar({
   return (
     <header className="fixed top-0 left-0 right-0 z-40 py-3 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <AgenticSlot
-          label="Navbar"
-          agent="nav"
-          secondaryAgent="style"
-          immediate
-          delayMs={260}
-          dragDurationMs={680}
-          roundedClass="rounded-full"
-        >
-          <div className="h-16 flex items-center justify-between px-4 sm:px-5 rounded-full neo-card">
+        <div className="h-16 flex items-center justify-between px-4 sm:px-5 rounded-full neo-card">
           {/* Brand Identity & Cover Switch */}
           <div className="flex items-center gap-2 shrink-0">
             <a
@@ -155,7 +145,6 @@ export default function Navbar({
             </button>
           </div>
         </div>
-        </AgenticSlot>
       </div>
 
       {/* Mobile & Tablet Drawer */}

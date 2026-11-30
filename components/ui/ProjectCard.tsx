@@ -6,7 +6,6 @@ import { ArrowUpRight, ExternalLink, Terminal } from "lucide-react";
 import ProjectModal, { type ProjectData } from "./ProjectModal";
 import ProjectPreview from "./ProjectPreview";
 import { usePortfolioTheme } from "./ThemeProvider";
-import { AgenticSlot, type AgentRole } from "./AgenticBuild";
 
 function GithubIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -34,26 +33,15 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const { effectiveAccent } = usePortfolioTheme();
 
-  const agentCycle: AgentRole[] = ["layout", "systems", "style", "copy"];
-  const assignedAgent = agentCycle[index % agentCycle.length];
-
   return (
     <>
-      <AgenticSlot
-        label={`Project.${project.id}`}
-        agent={assignedAgent}
-        delayMs={(index % 2) * 220}
-        dragDurationMs={580}
-        roundedClass="rounded-3xl"
-        className="h-full"
+      <motion.article
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.4, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+        className="neo-card neo-card-hover rounded-3xl p-5 sm:p-6 flex flex-col justify-between group"
       >
-        <motion.article
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="h-full neo-card neo-card-hover rounded-3xl p-5 sm:p-6 flex flex-col justify-between group"
-        >
         <div>
           {/* Top Meta Header */}
           <div className="flex items-center justify-between gap-3 mb-4">
@@ -177,8 +165,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             </button>
           </div>
         </div>
-        </motion.article>
-      </AgenticSlot>
+      </motion.article>
 
       <ProjectModal
         project={project}

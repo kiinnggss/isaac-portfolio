@@ -6,7 +6,6 @@ import { Briefcase, Calendar, GraduationCap, Laptop, Maximize2, Wrench } from "l
 import PhotoModal, { PhotoDetails } from "./PhotoModal";
 import isaacGraduation from "@/public/images/isaac-graduation.webp";
 import { usePortfolioTheme } from "./ThemeProvider";
-import { AgenticSlot, type AgentRole } from "./AgenticBuild";
 
 interface ExperienceEntry {
   period: string;
@@ -115,19 +114,13 @@ export default function ExperienceSection() {
       </div>
 
       <div className="space-y-5">
-        {experiences.map((exp, idx) => {
+        {experiences.map((exp) => {
           const Icon = exp.icon;
-          const roles: AgentRole[] = ["systems", "copy", "layout", "style"];
           return (
-            <AgenticSlot
+            <div
               key={exp.role + exp.organization}
-              label={exp.organization}
-              agent={roles[idx % roles.length]}
-              delayMs={idx * 140}
-              dragDurationMs={540}
-              roundedClass="rounded-3xl"
+              className="neo-card neo-card-hover rounded-3xl p-5 sm:p-7"
             >
-              <div className="neo-card neo-card-hover rounded-3xl p-5 sm:p-7">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-5">
                 <div className="flex items-start gap-4">
                   <div
@@ -217,8 +210,7 @@ export default function ExperienceSection() {
                   </span>
                 ))}
               </div>
-              </div>
-            </AgenticSlot>
+            </div>
           );
         })}
       </div>

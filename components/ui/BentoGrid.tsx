@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Network, ShieldCheck, Award } from "lucide-react";
 import SubnetVisualizer from "./SubnetVisualizer";
 import { usePortfolioTheme } from "./ThemeProvider";
-import { AgenticSlot } from "./AgenticBuild";
 
 export default function BentoGrid() {
   const [activeCategory, setActiveCategory] = useState<"network" | "software" | "hardware" | "tools">("network");
@@ -78,8 +77,7 @@ export default function BentoGrid() {
       </div>
 
       {/* Compact Verified Certifications Strip */}
-      <AgenticSlot label="Certifications" agent="style" dragDurationMs={520} roundedClass="rounded-2xl" className="mb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         <div className="neo-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
           <div
             className="w-10 h-10 rounded-xl flex items-center justify-center border-2 shrink-0"
@@ -139,12 +137,10 @@ export default function BentoGrid() {
             </div>
           </div>
         </div>
-        </div>
-      </AgenticSlot>
+      </div>
 
       {/* Interactive Skills Matrix */}
-      <AgenticSlot label="SkillsMatrix" agent="layout" delayMs={160} dragDurationMs={580} roundedClass="rounded-3xl" className="mb-8">
-        <div className="neo-card rounded-3xl p-6 sm:p-8">
+      <div className="neo-card rounded-3xl p-6 sm:p-8 mb-8">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
             <h3 className="text-xl font-display font-extrabold uppercase tracking-wide">
@@ -207,13 +203,12 @@ export default function BentoGrid() {
             </div>
           ))}
         </div>
-        </div>
-      </AgenticSlot>
+      </div>
 
       {/* Interactive IPv4 Subnet Calculator */}
-      <AgenticSlot label="SubnetLab" agent="systems" delayMs={140} dragDurationMs={580} roundedClass="rounded-3xl">
+      <div>
         <SubnetVisualizer />
-      </AgenticSlot>
+      </div>
     </section>
   );
 }

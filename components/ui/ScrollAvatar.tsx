@@ -15,6 +15,7 @@ import { FileText, Mail, Palette, Terminal, X } from "lucide-react";
 import isaacClayAvatar from "@/public/images/isaac-clay-avatar.webp";
 import isaacClayBust from "@/public/images/isaac-clay-bust.webp";
 import { usePortfolioTheme } from "./ThemeProvider";
+import ParticleAvatarCanvas from "./ParticleAvatarCanvas";
 
 interface ScrollAvatarProps {
   onOpenThemeSwitcher?: () => void;
@@ -30,6 +31,7 @@ export default function ScrollAvatar({
   const { scrollYProgress } = useScroll();
   const [statusLabel, setStatusLabel] = useState("Systems Studio");
   const [bounced, setBounced] = useState(false);
+  const [burstCount, setBurstCount] = useState(0);
   const [minimized, setMinimized] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileDockRef = useRef<HTMLDivElement>(null);
@@ -102,6 +104,7 @@ export default function ScrollAvatar({
 
   const handleAvatarClick = () => {
     setBounced(true);
+    setBurstCount((c) => c + 1);
     setTimeout(() => setBounced(false), 500);
     scrollToSection("contact");
   };
@@ -156,11 +159,13 @@ export default function ScrollAvatar({
                   <span>{statusLabel}</span>
                 </div>
 
-                <div className="h-[148px] 2xl:h-[195px] w-auto flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                  <Image
-                    src={isaacClayAvatar}
+                <div className="flex items-center justify-center">
+                  <ParticleAvatarCanvas
+                    src={isaacClayAvatar.src}
                     alt="3D Clay Avatar of Gbodimowo Isaac"
-                    className="h-full w-auto object-contain select-none drop-shadow-[0_14px_22px_rgba(0,0,0,0.3)]"
+                    width={140}
+                    height={188}
+                    burstSignal={burstCount}
                   />
                 </div>
               </motion.button>

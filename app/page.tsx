@@ -16,11 +16,6 @@ import PhotoModal, { PhotoDetails } from "@/components/ui/PhotoModal";
 import ThemeSwitcherModal from "@/components/ui/ThemeSwitcherModal";
 import Toast, { ToastMessage } from "@/components/ui/Toast";
 import ScrollAvatar from "@/components/ui/ScrollAvatar";
-import {
-  AgenticSlot,
-  AgenticBuildHUD,
-  AgenticBackgroundPainter,
-} from "@/components/ui/AgenticBuild";
 import { featuredProjects } from "@/lib/projects-data";
 import { usePortfolioTheme } from "@/components/ui/ThemeProvider";
 import { motion, AnimatePresence } from "framer-motion";
@@ -146,9 +141,6 @@ export default function Home() {
         color: "var(--theme-ink)",
       }}
     >
-      {/* Full-viewport real-time background color painter */}
-      <AgenticBackgroundPainter />
-
       {/* Global Navigation */}
       <Navbar
         onOpenResume={() => setResumeModalOpen(true)}
@@ -234,27 +226,18 @@ export default function Home() {
             </div>
           </div>
 
-          <AgenticSlot label="CiscoTopology" agent="systems" dragDurationMs={620} roundedClass="rounded-3xl">
-            <CiscoTopologyViewer />
-          </AgenticSlot>
-          <AgenticSlot label="NetworkTerminal" agent="layout" delayMs={160} dragDurationMs={580} roundedClass="rounded-3xl">
-            <TerminalViewer />
-          </AgenticSlot>
+          <CiscoTopologyViewer />
+          <TerminalViewer />
         </section>
 
         {/* Experience & Academic Track */}
         <ExperienceSection />
 
         {/* Contact Section */}
-        <AgenticSlot label="ContactHub" agent="style" dragDurationMs={580} roundedClass="rounded-3xl">
-          <ContactSection />
-        </AgenticSlot>
+        <ContactSection />
       </main>
 
       <Footer />
-
-      {/* Live Agentic Build Bottom HUD */}
-      <AgenticBuildHUD />
 
       {/* Global Command Palette (Cmd+K) */}
       <CommandPalette
