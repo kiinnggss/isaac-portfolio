@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, RotateCcw } from "lucide-react";
 import { getAssetPath } from "@/lib/paths";
 import { usePortfolioTheme } from "./ThemeProvider";
+import { triggerAgenticReplay } from "./AgenticBuild";
 
 export default function Footer() {
   const { effectiveAccent } = usePortfolioTheme();
@@ -59,7 +60,15 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="flex items-center sm:justify-end">
+          <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+            <button
+              type="button"
+              onClick={triggerAgenticReplay}
+              className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition-all inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" style={{ color: effectiveAccent }} />
+              <span>Replay Build</span>
+            </button>
             <button
               type="button"
               onClick={scrollToTop}

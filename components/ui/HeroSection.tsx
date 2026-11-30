@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Download, FileText, Maximize2, Play, ShieldCheck, Network, Cpu } from "lucide-react";
 import IsometricStudio from "./IsometricStudio";
 import PhotoModal, { PhotoDetails } from "./PhotoModal";
+import { AgenticTypewriter } from "./AgenticBuild";
 import isaacPortrait from "@/public/images/isaac-portrait.webp";
 import { getAssetPath } from "@/lib/paths";
 import { usePortfolioTheme } from "./ThemeProvider";
@@ -41,9 +42,9 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
           </div>
 
           <h1 className="font-display font-extrabold text-6xl sm:text-7xl lg:text-[86px] tracking-tight leading-[0.88] uppercase">
-            GBODIMOWO
+            <AgenticTypewriter text="GBODIMOWO" speedMs={42} startDelayMs={120} />
             <br />
-            ISAAC
+            <AgenticTypewriter text="ISAAC" speedMs={48} startDelayMs={520} />
           </h1>
 
           <p className="text-sm sm:text-base leading-relaxed font-medium opacity-95 max-w-lg pt-1">
