@@ -139,7 +139,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                     isaacgbodimowo@gmail.com
                   </a>
                   <span>/</span>
-                  <span>+234 816 714 8326</span>
+                  <span>09054839629</span>
                   <span>/</span>
                   <a
                     href="https://github.com/kiinnggss"

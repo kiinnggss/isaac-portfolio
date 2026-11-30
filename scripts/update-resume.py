@@ -547,7 +547,7 @@ def build_html_resume(projects):
           <span class="contact-separator">•</span>
           <span class="contact-item"><a href="mailto:isaacgbodimowo@gmail.com">isaacgbodimowo@gmail.com</a></span>
           <span class="contact-separator">•</span>
-          <span class="contact-item">+234 816 714 8326</span>
+          <span class="contact-item">09054839629</span>
           <span class="contact-separator">•</span>
           <span class="contact-item"><a href="https://github.com/kiinnggss">github.com/kiinnggss</a></span>
           <span class="contact-separator">•</span>
