@@ -2,6 +2,59 @@ import { type ProjectData } from "@/components/ui/ProjectModal";
 
 export const featuredProjects: ProjectData[] = [
   {
+    id: "frameread",
+    title: "FrameRead: Offline-First Editorial PWA E-Reader",
+    subtitle: "Direct EPUB/PDF engines, local folder auto-sync, context-ranked vocabulary, and 3-tier scene visualization",
+    category: "Progressive Web App & Digital Publishing",
+    summary:
+      "An offline-first Progressive Web App e-reader for .epub and .pdf files engineered for Android mobile and desktop with zero backend. Pairs direct epubjs continuous-scroll rendering and high-DPI pdfjs-dist TextLayer alignment with local Downloads folder auto-sync, offline Web Share Target intake, client-side NLP context-ranked dictionary lookups, and a resilient 3-tier scene visualizer with book-level visual memory.",
+    tags: [
+      "React 18",
+      "TypeScript",
+      "Vite PWA",
+      "Tailwind CSS",
+      "epubjs",
+      "pdfjs-dist",
+      "IndexedDB",
+      "Compromise NLP",
+      "Framer Motion",
+    ],
+    metrics: [
+      { label: "Offline Core", value: "100% Local", detail: "IndexedDB blobs, glossary, highlights, and Story Board" },
+      { label: "Dictionary", value: "Zero-Key", detail: "Context-ranked POS via compromise + offline cache" },
+      { label: "Scene Engine", value: "3-Tier", detail: "Offline breakdown -> Pollinations Flux -> AI Horde + Wikimedia" },
+    ],
+    highlights: [
+      "Direct epubjs continuous-scroll controller (no react-reader wrapper) with live iframe theme/typography CSS injection, CFI persistence, and normalized iframe-to-viewport coordinate translation.",
+      "Direct pdfjs-dist renderer with locally bundled worker, high-DPI canvas backing store, --scale-factor aligned HTML TextLayer, and zoom-safe normalized highlight overlays.",
+      "Native PWA file pipeline: persistent FileSystemDirectoryHandle recursive scanning with fast file-signature deduplication, offline Service Worker POST /share-target capture into IndexedDB, and window.launchQueue OS Open-With support.",
+      "Mobile-safe highlight ergonomics: suppresses native touch callouts, waits for touch handles to settle, and docks selection controls and dictionary cards cleanly at the bottom of mobile viewports.",
+      "Context-ranked dictionary using compromise NLP on the surrounding sentence to prioritize matching parts of speech via FreeDictionaryAPI with automatic dictionaryapi.dev fallback and IndexedDB caching.",
+      "Resilient 3-tier Visualize Scene companion with instant offline scene analysis, Book Visual Memory continuity chips across pinned Characters and Locations, 1-click Director Prompt Enhancer (optional free Gemini/Groq key or keyless Pollinations text), Flux rendering with automatic AI Horde fallback, and Wikimedia Commons real-world references.",
+    ],
+    topology: [
+      "Client Shell: Warm editorial React + Tailwind PWA with Warm Paper, Soft Sepia, and OLED Obsidian themes and auto-hiding chrome.",
+      "Document Engines: Direct epubjs continuous-scroll iframe controller and pdfjs-dist high-DPI canvas + TextLayer engine.",
+      "Offline Persistence: IndexedDB (frameread-db) storing book binaries, covers, highlights, saved vocabulary, compressed Story Board frames, dictionary cache, and directory handles.",
+      "Service Worker: Custom injectManifest Workbox worker precaching app assets and intercepting POST /share-target offline.",
+    ],
+    protocols: [
+      "File System Access API (showDirectoryPicker, queryPermission) with multi-file fallback",
+      "Web Share Target API (POST multipart/form-data /share-target) and Launch Queue API (file_handlers)",
+      "FreeDictionaryAPI v1 -> dictionaryapi.dev v2 fallback with Wiktionary attribution",
+      "Pollinations Flux -> AI Horde async polling (/async, /check, /status) -> Wikimedia Commons API",
+    ],
+    cliSnippet: `// Offline Service Worker /share-target capture into IndexedDB
+self.addEventListener("fetch", (event) => {
+  const url = new URL(event.request.url);
+  if (event.request.method === "POST" && url.pathname.endsWith("/share-target")) {
+    event.respondWith(handleOfflineShareTarget(event.request));
+  }
+});`,
+    demoLink: "https://kiinnggss.github.io/frameread/",
+    codeLink: "https://github.com/kiinnggss/frameread",
+  },
+  {
     id: "car-pull",
     title: "CAR PULL: Peer-to-Peer Transit & Carpooling",
     subtitle: "High-congestion distributed commuter ridesharing architecture for metropolitan Lagos",
