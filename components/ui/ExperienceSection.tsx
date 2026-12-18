@@ -34,7 +34,7 @@ export default function ExperienceSection() {
       icon: Wrench,
       highlights: [
         "Diagnosed and repaired desktop computers, office printers, and UPS power backup units to keep workplace endpoints running.",
-        "Installed and commissioned Cisco switches, network hubs, and wireless radios to expand and maintain site connectivity.",
+        "Installed and commissioned Cisco switches, unmanaged switches, and wireless radios to expand and maintain site connectivity.",
         "Crimped and terminated RJ45 connectors, ran structured cabling, and verified physical-layer links across workstations and network racks.",
       ],
       tags: [
@@ -68,7 +68,7 @@ export default function ExperienceSection() {
       location: "Lagos, Nigeria",
       icon: Briefcase,
       highlights: [
-        "Delivered production websites, client portals, and administrative web tools for business clients.",
+        "Contributed to building and shipping production client web platforms including iamfit.ng, alongside internal portals and administrative web tools.",
         "Engineered API integrations, webhook consumers, and dynamic form submission pipelines with input sanitization.",
         "Provided technical consulting and authored system handover documentation for client maintenance teams.",
       ],
@@ -103,7 +103,7 @@ export default function ExperienceSection() {
   ];
 
   return (
-    <section id="experience" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="experience" className="scroll-mt-24 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="mb-10 max-w-2xl">
         <h2 className="text-4xl sm:text-5xl font-display font-extrabold uppercase tracking-tight">
           Experience &amp; Education

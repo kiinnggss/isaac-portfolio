@@ -69,10 +69,10 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                   href={project.demoLink}
                   target={project.demoLink.startsWith("#") ? "_self" : "_blank"}
                   rel="noreferrer"
-                  title="Open deployment"
+                  title={project.demoLabel || "Open deployment"}
                   className="px-3.5 py-1 rounded-full neo-btn-primary text-xs font-bold inline-flex items-center gap-1.5"
                 >
-                  <span>Live</span>
+                  <span>{project.demoLabel || "Live"}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               )}

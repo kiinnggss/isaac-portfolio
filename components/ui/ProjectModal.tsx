@@ -44,6 +44,7 @@ export interface ProjectData {
   highlights: string[];
   codeLink?: string;
   demoLink?: string;
+  demoLabel?: string;
 }
 
 interface ProjectModalProps {
@@ -142,7 +143,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                     rel="noreferrer"
                     className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg neo-btn-primary text-xs font-bold"
                   >
-                    <span>Launch Project</span>
+                    <span>{project.demoLabel || "Launch Project"}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -227,7 +228,9 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                         </div>
                         <div className="text-xs mt-0.5" style={{ color: "var(--theme-muted)" }}>
                           {project.demoLink
-                            ? "Production application is active."
+                            ? project.demoLabel && project.demoLabel !== "Live"
+                              ? `${project.demoLabel} and source documentation available.`
+                              : "Live deployment is linked."
                             : "Repository source code available."}
                         </div>
                       </div>

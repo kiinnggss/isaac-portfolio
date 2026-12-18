@@ -63,9 +63,9 @@ self.addEventListener("fetch", (event) => {
       "A commuter ridesharing platform tailored for the unique traffic realities of Lagos, Nigeria. The architecture addresses high corridor congestion along primary arterial highways (Third Mainland Bridge, Ikorodu Road corridor, and Lekki-Epe Expressway) by clustering commuters based on geospatial corridors, calculating automated route-split pricing, and optimizing vehicle occupancy.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Geospatial Indexing", "PostgreSQL", "Zustand", "TanStack Query"],
     metrics: [
-      { label: "Corridor Indexing", value: "<45ms", detail: "Sub-second spatial polygon match" },
+      { label: "Corridor Indexing", value: "<45ms", detail: "Local benchmark on Lagos arterial routes" },
       { label: "Transit Split Heuristic", value: "4-Tier", detail: "Dynamic distance + traffic index" },
-      { label: "Commuter Efficiency", value: "3.2x", detail: "Passenger seat occupancy gain" },
+      { label: "Pooling Capacity", value: "4 Seats", detail: "Multi-passenger corridor occupancy model" },
     ],
     highlights: [
       "Real-time corridor matching algorithms connecting drivers with verified passengers travelling along identical arterial routes.",
@@ -156,17 +156,17 @@ async def stream_telemetry():
         async for data in subscribe_telemetry():
             yield {"event": "progress", "data": json.dumps(data)}
     return EventSourceResponse(event_generator())`,
-    demoLink: "https://video-downloader-7e07c.containers.snapdeploy.app",
+    demoLink: "https://kiinnggss.prod.page/",
     codeLink: "https://github.com/kiinnggss/video-downloader",
   },
 
   {
     id: "cisco-network-topology",
-    title: "Enterprise Network Simulation & Defense Topology",
-    subtitle: "Multi-VLAN Cisco Packet Tracer infrastructure with HSRP high availability and ACL defense",
-    category: "Enterprise Networking & Security",
+    title: "CCNA Multi-VLAN & HSRP Defense Lab Topology",
+    subtitle: "Multi-VLAN Cisco Packet Tracer lab infrastructure with HSRP high availability and ACL defense",
+    category: "Cisco Networking & Lab Security",
     summary:
-      "A fully segmented, fault-tolerant enterprise infrastructure simulated in Cisco Packet Tracer following CCNA 200-301 design standards. Features a Core-Distribution-Access 3-tier hierarchy, inter-VLAN routing via Router-on-a-Stick, HSRP v2 redundancy between dual gateway routers, dynamic NAT overload (PAT) for external WAN connectivity, and strict Access Control Lists guarding internal server farms.",
+      "A segmented, fault-tolerant campus network simulated in Cisco Packet Tracer following CCNA 200-301 design standards. Features a Core-Distribution-Access 3-tier hierarchy, inter-VLAN routing via Router-on-a-Stick, HSRP v2 redundancy with tuned 1s/3s timers between dual gateway routers, dynamic NAT overload (PAT) for external WAN connectivity, and extended Access Control Lists guarding internal server subnets.",
     tags: [
       "Cisco Packet Tracer",
       "Cisco IOS CLI",
@@ -178,16 +178,16 @@ async def stream_telemetry():
       "Port Security",
     ],
     metrics: [
-      { label: "VLAN Segmentation", value: "100%", detail: "Isolated broadcast domains" },
-      { label: "Failover Time", value: "<3.0s", detail: "HSRP v2 Preempt convergence" },
+      { label: "VLAN Segmentation", value: "100%", detail: "Isolated broadcast domains in lab" },
+      { label: "Failover Time", value: "<3.0s", detail: "HSRP v2 tuned timers (1s hello / 3s hold)" },
       { label: "Port Protection", value: "Sticky MAC", detail: "Auto-shutdown upon rogue MAC" },
     ],
     highlights: [
       "Router-on-a-Stick sub-interface routing providing granular traffic inspection between VLAN 10 (Management), VLAN 20 (Engineering), and VLAN 30 (Servers).",
-      "HSRP Active/Standby gateway redundancy (priority 110 vs 100) guaranteeing continuous uptime during core router failure.",
-      "Dynamic NAT overload (PAT) permitting hundreds of private workstations to share single public WAN addresses.",
+      "HSRP Active/Standby gateway redundancy (priority 110 vs 100, 1s/3s timers) maintaining gateway availability during core router failure.",
+      "Dynamic NAT overload (PAT) permitting private workstation subnets to share a single public WAN address.",
       "Switch port security with dynamic sticky MAC address learning, restricting unauthorized rogue access points.",
-      "Standard and Extended IPv4 ACLs blocking unauthorized pinging and unauthorized protocol access to internal enterprise database subnets.",
+      "Standard and Extended IPv4 ACLs blocking unauthorized ICMP and protocol access to internal database subnets.",
     ],
     topology: [
       "Access Layer: Cisco Catalyst 2960 switches with 802.1Q trunking and Access VLAN assignment.",
@@ -197,7 +197,7 @@ async def stream_telemetry():
     ],
     protocols: [
       "IEEE 802.1Q VLAN Trunking Protocol (VTP) in transparent mode",
-      "HSRP (Hot Standby Router Protocol) Version 2 with MD5 authentication",
+      "HSRP (Hot Standby Router Protocol) Version 2 with MD5 authentication and 1s/3s timers",
       "Inside Source NAT Overload (Port Address Translation / PAT)",
       "Extended IP Access Control Lists (ACLs 100-199)",
       "DHCP Relay Agent (ip helper-address) forwarding",
@@ -210,6 +210,7 @@ interface GigabitEthernet0/0.10
  ip address 192.168.10.2 255.255.255.0
  standby version 2
  standby 10 ip 192.168.10.1
+ standby 10 timers 1 3
  standby 10 priority 110
  standby 10 preempt
  standby 10 authentication md5 key-string IsaacSecNet2026
@@ -220,47 +221,49 @@ interface GigabitEthernet0/0.20
  ip address 192.168.20.2 255.255.255.0
  standby version 2
  standby 20 ip 192.168.20.1
+ standby 20 timers 1 3
  standby 20 priority 110
  standby 20 preempt
 !
 ip access-list extended RESTRICT_SERVER_FARM
  permit tcp 192.168.20.0 0.0.0.255 host 192.168.30.10 eq 443
-  permit tcp 192.168.10.0 0.0.0.255 host 192.168.30.10 eq 22
+ permit tcp 192.168.10.0 0.0.0.255 host 192.168.30.10 eq 22
  deny ip any 192.168.30.0 0.0.0.255 log
  permit ip any any`,
     demoLink: "#terminal",
+    demoLabel: "Lab Below",
     codeLink: "https://github.com/kiinnggss/ccna-interactive-hub",
   },
   {
     id: "hoffenheim-tech-platforms",
-    title: "Client Web Platforms & Enterprise Tools",
-    subtitle: "Full-stack client web solutions, data intake portals, and CMS workflows built during internship",
+    title: "I Am Fit (iamfit.ng) & Client Web Platforms",
+    subtitle: "Production client platform (iamfit.ng), data intake portals, and CMS workflows built at Hoffenheim Tech",
     category: "Full-Stack Web & Systems Integration",
     summary:
-      "Production web applications, internal business tools, and content delivery pipelines developed for enterprise clients during tenure as a Web Developer Intern at Hoffenheim Tech. Designed robust client dashboards, integrated payment and form dispatch APIs, optimized SEO and load speeds, and delivered technical consulting on systems architecture.",
+      "Production client web delivery during my Web Developer Internship at Hoffenheim Tech, including iamfit.ng alongside internal client portals and administrative web tools. Implemented responsive interfaces, API integrations, form intake pipelines with input sanitization, and technical handover documentation for client maintenance teams.",
     tags: ["Full-stack Web Dev", "React", "Next.js", "Node.js", "REST APIs", "Tailwind CSS", "CMS Pipelines", "PostgreSQL"],
     metrics: [
-      { label: "Deployment Uptime", value: "99.8%", detail: "Production client portals" },
-      { label: "Data Ingestion", value: "65% Faster", detail: "Automated intake pipelines" },
-      { label: "Lighthouse Score", value: "95+", detail: "Accessibility & Performance" },
+      { label: "Live Client Site", value: "iamfit.ng", detail: "Shipped during Hoffenheim Tech internship" },
+      { label: "Delivery Scope", value: "Full-Stack", detail: "Responsive UI, REST APIs, and form intake" },
+      { label: "Handover", value: "Production", detail: "Documented for client maintenance teams" },
     ],
     highlights: [
-      "Engineered bespoke client-facing web portals with dynamic form intake, real-time input sanitization, and automated CRM notifications.",
-      "Integrated secure third-party payment gateways and transactional email notifications for business inquiries.",
-      "Constructed reusable component design systems with responsive layouts, accessible navigation, and dark/light UI modes.",
-      "Provided end-user technical training and authored comprehensive technical handover documentation for business staff.",
+      "Contributed to building and shipping iamfit.ng as a live production web platform for business users.",
+      "Engineered client-facing web portals with dynamic form intake, input sanitization, and automated notification workflows.",
+      "Built reusable responsive component layouts with accessible navigation and cross-device styling.",
+      "Authored system handover documentation and supported client staff during site rollout.",
     ],
     topology: [
-      "Edge Frontend: High-performance Next.js application served globally via Vercel / Cloudflare edge.",
-      "API Services: Modular RESTful endpoints handling client submissions, webhook validation, and session state.",
-      "Storage & Assets: S3-compatible cloud bucket storage with image optimization pipelines.",
-      "Analytics & Health Monitoring: Uptime probes and error logging instrumentation.",
+      "Frontend Layer: Responsive React and Next.js web interfaces built for fast mobile and desktop browsing.",
+      "API Services: Modular REST endpoints handling form submissions, webhook validation, and client workflows.",
+      "Content & Assets: Managed media assets and CMS pipelines configured for non-technical editors.",
+      "Handover & Operations: Production deployment checklists and maintenance guides for client teams.",
     ],
     protocols: [
       "HTTPS / TLS 1.3 with automated SSL certificate renewal",
-      "RESTful JSON APIs with strict schema validation",
+      "RESTful JSON APIs with schema validation and input sanitization",
       "CORS security policies restricting cross-origin requests",
-      "Server-side caching with incremental static regeneration",
+      "Responsive web caching and asset optimization",
     ],
     cliSnippet: `// Next.js API Route Handler with Rate Limiting & Webhook Dispatch
 export async function POST(req: Request) {
@@ -269,8 +272,8 @@ export async function POST(req: Request) {
   const result = await processClientSubmission(sanitized);
   return Response.json({ success: true, refId: result.id });
 }`,
-    demoLink: "https://kiinnggss.github.io/isaac-portfolio/#work",
-    codeLink: "https://github.com/kiinnggss/isaac-portfolio",
+    demoLink: "https://iamfit.ng",
+    demoLabel: "Live",
   },
   {
     id: "antigravity-mobile",
@@ -320,6 +323,7 @@ export async function POST(req: Request) {
 # Run the automated test suite across all subsystems
 .venv/bin/python3 -m pytest -v`,
     demoLink: "https://github.com/kiinnggss/joyboy_sys#running-the-application",
+    demoLabel: "Setup Guide",
     codeLink: "https://github.com/kiinnggss/joyboy_sys",
   },
   {

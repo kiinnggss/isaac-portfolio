@@ -15,7 +15,6 @@ import ResumeModal from "@/components/ui/ResumeModal";
 import PhotoModal, { PhotoDetails } from "@/components/ui/PhotoModal";
 import ThemeSwitcherModal from "@/components/ui/ThemeSwitcherModal";
 import Toast, { ToastMessage } from "@/components/ui/Toast";
-import ScrollAvatar from "@/components/ui/ScrollAvatar";
 import { featuredProjects } from "@/lib/projects-data";
 import { usePortfolioTheme } from "@/components/ui/ThemeProvider";
 import { motion, AnimatePresence } from "framer-motion";
@@ -147,29 +146,23 @@ export default function Home() {
         onOpenThemeSwitcher={() => setThemeModalOpen(true)}
       />
 
-      {/* Scroll-gliding 3D Clay Companion */}
-      <ScrollAvatar
-        onOpenThemeSwitcher={() => setThemeModalOpen(true)}
-        onOpenResume={() => setResumeModalOpen(true)}
-      />
-
       <main className="relative z-10">
         {/* Creative Mints Isometric Studio Hero */}
         <HeroSection onOpenResume={() => setResumeModalOpen(true)} />
 
         {/* Featured Projects Showcase */}
-        <section id="work" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <section id="work" className="scroll-mt-24 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
             <div>
               <div className="inline-flex items-center gap-2 text-[11px] font-mono-tech font-bold uppercase tracking-[0.16em] mb-3 px-3.5 py-1.5 rounded-full neo-pill">
                 <span className="w-2 h-2 rounded-full" style={{ backgroundColor: effectiveAccent }} />
-                <span>Production Systems &amp; Architecture</span>
+                <span>Shipped Apps &amp; Lab Systems</span>
               </div>
               <h2 className="text-4xl sm:text-5xl font-display font-extrabold uppercase tracking-tight">
                 Selected Works
               </h2>
               <p className="mt-3 text-base max-w-[60ch]" style={{ color: "var(--theme-muted)" }}>
-                Distributed web architectures, Cisco Packet Tracer enterprise topologies, and high-concurrency client platforms.
+                Offline-first PWAs, full-stack web platforms, and Cisco Packet Tracer CCNA lab topologies.
               </p>
             </div>
 
@@ -209,7 +202,7 @@ export default function Home() {
         <BentoGrid />
 
         {/* Systems Terminal & Interactive Topology */}
-        <section id="terminal" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
+        <section id="terminal" className="scroll-mt-24 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-4xl sm:text-5xl font-display font-extrabold uppercase tracking-tight">

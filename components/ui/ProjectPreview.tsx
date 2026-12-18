@@ -35,6 +35,67 @@ const SCREENSHOT_MAP: Record<
 };
 
 function ArchitectureSvg({ id }: { id: string }) {
+  if (id === "frameread") {
+    return (
+      <svg
+        viewBox="0 0 640 320"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full"
+        role="img"
+        aria-label="FrameRead offline-first EPUB and PDF PWA architecture with Story Bible X-Ray and dual-deck audio"
+      >
+        <rect width="640" height="320" fill="var(--theme-console-bg)" />
+        <line x1="200" y1="160" x2="440" y2="160" stroke="#d4af37" strokeWidth="2.5" strokeDasharray="6 4" />
+
+        <rect x="38" y="76" width="166" height="168" rx="18" fill="#141920" stroke="#d4af37" strokeWidth="1.8" />
+        <text x="121" y="114" textAnchor="middle" fill="#d4af37" fontSize="10.5" fontFamily="monospace" fontWeight="700">
+          READER CORE
+        </text>
+        <text x="121" y="140" textAnchor="middle" fill="#ffffff" fontSize="14" fontFamily="monospace" fontWeight="800">
+          EPUB + PDF
+        </text>
+        <text x="121" y="168" textAnchor="middle" fill="#94a3b8" fontSize="10" fontFamily="monospace">
+          epubjs &amp; pdfjs-dist
+        </text>
+        <rect x="64" y="194" width="114" height="24" rx="12" fill="#0b0f14" stroke="#d4af37" />
+        <text x="121" y="210" textAnchor="middle" fill="#f8fafc" fontSize="10" fontFamily="monospace" fontWeight="700">
+          100% OFFLINE
+        </text>
+
+        <rect x="237" y="76" width="166" height="168" rx="18" fill="#141920" stroke="var(--theme-accent)" strokeWidth="2" />
+        <text x="320" y="114" textAnchor="middle" fill="var(--theme-accent)" fontSize="10.5" fontFamily="monospace" fontWeight="700">
+          LOCAL RAG
+        </text>
+        <text x="320" y="140" textAnchor="middle" fill="#ffffff" fontSize="14" fontFamily="monospace" fontWeight="800">
+          STORY BIBLE
+        </text>
+        <text x="320" y="168" textAnchor="middle" fill="#94a3b8" fontSize="10" fontFamily="monospace">
+          Entity X-Ray Ch. 1..N
+        </text>
+        <rect x="263" y="194" width="114" height="24" rx="12" fill="var(--theme-accent)" />
+        <text x="320" y="210" textAnchor="middle" fill="var(--theme-accent-text)" fontSize="10" fontFamily="monospace" fontWeight="800">
+          SPOILER-SAFE
+        </text>
+
+        <rect x="436" y="76" width="166" height="168" rx="18" fill="#141920" stroke="#34d399" strokeWidth="1.8" />
+        <text x="519" y="114" textAnchor="middle" fill="#34d399" fontSize="10.5" fontFamily="monospace" fontWeight="700">
+          AUDIO &amp; SYNC
+        </text>
+        <text x="519" y="140" textAnchor="middle" fill="#ffffff" fontSize="14" fontFamily="monospace" fontWeight="800">
+          DUAL-DECK
+        </text>
+        <text x="519" y="168" textAnchor="middle" fill="#94a3b8" fontSize="10" fontFamily="monospace">
+          Mood Loops + TTS
+        </text>
+        <rect x="462" y="194" width="114" height="24" rx="12" fill="#0b0f14" stroke="#34d399" />
+        <text x="519" y="210" textAnchor="middle" fill="#34d399" fontSize="10" fontFamily="monospace" fontWeight="700">
+          INDEXEDDB PWA
+        </text>
+      </svg>
+    );
+  }
+
   if (id === "cisco-network-topology") {
     return (
       <svg
@@ -252,17 +313,17 @@ function ArchitectureSvg({ id }: { id: string }) {
 
       <rect x="38" y="84" width="166" height="152" rx="18" fill="#141920" stroke="#475569" strokeWidth="1.8" />
       <text x="121" y="122" textAnchor="middle" fill="var(--theme-secondary)" fontSize="10.5" fontFamily="monospace" fontWeight="700">
-        EDGE PORTALS
+        CLIENT WEB
       </text>
       <text x="121" y="146" textAnchor="middle" fill="#ffffff" fontSize="14" fontFamily="monospace" fontWeight="800">
-        NEXT.JS UI
+        IAMFIT.NG
       </text>
       <text x="121" y="176" textAnchor="middle" fill="#94a3b8" fontSize="10" fontFamily="monospace">
-        95+ Lighthouse
+        Responsive Next.js UI
       </text>
       <rect x="64" y="196" width="114" height="24" rx="12" fill="var(--theme-accent)" />
       <text x="121" y="212" textAnchor="middle" fill="var(--theme-accent-text)" fontSize="10" fontFamily="monospace" fontWeight="800">
-        TLS 1.3 CDN
+        LIVE CLIENT SITE
       </text>
 
       <rect x="237" y="84" width="166" height="152" rx="18" fill="#141920" stroke="var(--theme-accent)" strokeWidth="2" />
@@ -270,29 +331,29 @@ function ArchitectureSvg({ id }: { id: string }) {
         VALIDATION
       </text>
       <text x="320" y="146" textAnchor="middle" fill="#ffffff" fontSize="14" fontFamily="monospace" fontWeight="800">
-        ZOD + REST
+        REST + FORMS
       </text>
       <text x="320" y="176" textAnchor="middle" fill="#94a3b8" fontSize="10" fontFamily="monospace">
-        Webhooks &amp; Auth
+        Webhooks &amp; Sanitization
       </text>
       <rect x="263" y="196" width="114" height="24" rx="12" fill="#0b0f14" stroke="#34d399" />
       <text x="320" y="212" textAnchor="middle" fill="#34d399" fontSize="10" fontFamily="monospace" fontWeight="700">
-        65% FASTER
+        API INTEGRATED
       </text>
 
       <rect x="436" y="84" width="166" height="152" rx="18" fill="#141920" stroke="#34d399" strokeWidth="1.8" />
       <text x="519" y="122" textAnchor="middle" fill="#34d399" fontSize="10.5" fontFamily="monospace" fontWeight="700">
-        PERSISTENCE
+        DELIVERY
       </text>
       <text x="519" y="146" textAnchor="middle" fill="#ffffff" fontSize="14" fontFamily="monospace" fontWeight="800">
-        CRM + SQL
+        CMS + HANDOVER
       </text>
       <text x="519" y="176" textAnchor="middle" fill="#94a3b8" fontSize="10" fontFamily="monospace">
-        PostgreSQL / S3
+        Hoffenheim Tech
       </text>
       <rect x="462" y="196" width="114" height="24" rx="12" fill="#0b0f14" stroke="#475569" />
       <text x="519" y="212" textAnchor="middle" fill="#f8fafc" fontSize="10" fontFamily="monospace" fontWeight="700">
-        99.8% UPTIME
+        PRODUCTION
       </text>
     </svg>
   );
@@ -302,13 +363,15 @@ export default function ProjectPreview({ project, compact = false, onClick }: Pr
   const screenshot = SCREENSHOT_MAP[project.id];
   const domainLabel =
     screenshot?.domain ||
-    (project.id === "cisco-network-topology"
+    (project.id === "frameread"
+      ? "kiinnggss.github.io/frameread"
+      : project.id === "cisco-network-topology"
       ? "cisco-ios://core-r1/hsrp-v2"
       : project.id === "video-downloader"
-      ? "crystal://sse-telemetry/vault"
+      ? "kiinnggss.prod.page"
       : project.id === "antigravity-mobile"
       ? "cloudflare-tunnel://fastapi-sse"
-      : "portal://nextjs-zod-crm");
+      : "iamfit.ng");
 
   return (
     <div

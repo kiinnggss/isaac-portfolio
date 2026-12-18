@@ -238,7 +238,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                     </div>
                     <ul className="mt-2 space-y-1 text-xs leading-relaxed list-disc list-inside" style={{ color: "var(--theme-ink)" }}>
                       <li>Diagnosed and repaired desktop computers, office printers, and UPS power backup units.</li>
-                      <li>Installed and commissioned Cisco switches, network hubs, and wireless radios across site facilities.</li>
+                      <li>Installed and commissioned Cisco switches, unmanaged switches, and wireless radios across site facilities.</li>
                       <li>Terminated RJ45 connectors, crimped structured cabling runs, and verified physical-layer links.</li>
                     </ul>
                   </div>
@@ -272,7 +272,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                       Hoffenheim Tech
                     </div>
                     <ul className="mt-2 space-y-1 text-xs leading-relaxed list-disc list-inside" style={{ color: "var(--theme-ink)" }}>
-                      <li>Delivered production client web platforms with clean user experience and robust responsive layouts.</li>
+                      <li>Contributed to building and shipping production client web platforms including iamfit.ng with responsive layouts.</li>
                       <li>Engineered backend API integrations, data intake forms, and webhook handlers with Zod schema validation.</li>
                       <li>Collaborated on system maintenance, hardware servicing, and client handover documentation.</li>
                     </ul>

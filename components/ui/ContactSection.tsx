@@ -170,7 +170,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="contact" className="scroll-mt-24 py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="mb-12 max-w-2xl">
         <div className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-widest font-bold mb-3 px-3.5 py-1.5 rounded-full neo-pill">
           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: effectiveAccent }} />

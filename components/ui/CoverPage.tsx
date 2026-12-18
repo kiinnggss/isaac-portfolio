@@ -282,7 +282,7 @@ export default function CoverPage({
               <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between">
                 <div className="flex items-center gap-1.5 px-3 py-1 rounded-full neo-console text-[10px] font-mono-tech font-semibold">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>VERIFIED ARCHITECT</span>
+                  <span>SYSTEMS ENGINEER</span>
                 </div>
                 <span className="px-2.5 py-1 rounded-full neo-pill text-[10px] font-mono-tech font-bold">
                   Lagos, NG

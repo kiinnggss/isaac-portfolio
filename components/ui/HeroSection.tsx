@@ -37,7 +37,7 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
         {/* Left Column: Tracked Eyebrow, Stacked Condensed Headline, Bio, Pill CTAs */}
         <div className="lg:col-span-6 space-y-5">
           <div className="text-[11px] sm:text-xs font-mono-tech uppercase tracking-[0.28em] font-bold opacity-90">
-            SOFTWARE &amp; NETWORK ARCHITECT
+            SOFTWARE &amp; NETWORK SYSTEMS ENGINEER
           </div>
 
           <h1 className="font-display font-extrabold text-6xl sm:text-7xl lg:text-[86px] tracking-tight leading-[0.88] uppercase">
@@ -47,7 +47,7 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
           </h1>
 
           <p className="text-sm sm:text-base leading-relaxed font-medium opacity-95 max-w-lg pt-1">
-            Full-stack TypeScript &amp; FastAPI engineer building resilient web platforms, enterprise Cisco IOS routing topologies, and fault-isolated hardware systems from Lagos, Nigeria.
+            Full-stack TypeScript &amp; FastAPI engineer building resilient web platforms, CCNA Cisco IOS lab topologies, and hands-on hardware &amp; network infrastructure from Lagos, Nigeria.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-3.5">
@@ -174,13 +174,13 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
         <div className="lg:col-span-6 grid grid-cols-3 gap-4">
           <div className="neo-card rounded-2xl p-4 flex flex-col justify-between">
             <div className="text-[10px] font-mono-tech uppercase font-bold" style={{ color: "var(--theme-muted)" }}>
-              HSRP Failover
+              HSRP Lab Failover
             </div>
             <div className="text-2xl sm:text-3xl font-display font-extrabold tabular-nums mt-1">
               &lt;3.0s
             </div>
             <div className="text-[11px] font-mono-tech font-semibold" style={{ color: effectiveAccent }}>
-              Preempt Active
+              1s/3s Timers + Preempt
             </div>
           </div>
 
@@ -192,7 +192,7 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
               &lt;45ms
             </div>
             <div className="text-[11px] font-mono-tech font-semibold text-emerald-600">
-              Corridor Match
+              Local Benchmark
             </div>
           </div>
 

@@ -34,6 +34,7 @@ export default function CiscoTopologyViewer() {
  ip address 192.168.20.2 255.255.255.0
  standby version 2
  standby 20 ip 192.168.20.1
+ standby 20 timers 1 3
  standby 20 priority 110
  standby 20 preempt`,
     },
@@ -44,13 +45,14 @@ export default function CiscoTopologyViewer() {
       ip: "192.168.20.3 (VIP: 192.168.20.1)",
       status: "HSRP v2 Standby / Priority 100",
       detail:
-        "Redundant backup router listening for hello packets (3s hello / 10s dead timer). Assumes active gateway role automatically if R1 fails.",
+        "Redundant backup router listening for hello packets (1s hello / 3s hold timer). Assumes active gateway role automatically if R1 fails.",
       cliSnippet: `interface GigabitEthernet0/0.20
  description Corporate_Management_VLAN20
  encapsulation dot1Q 20
  ip address 192.168.20.3 255.255.255.0
  standby version 2
  standby 20 ip 192.168.20.1
+ standby 20 timers 1 3
  standby 20 priority 100`,
     },
     sw1: {
