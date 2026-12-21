@@ -153,7 +153,7 @@ export default function ScrollAvatar({
               >
                 <div className="mb-1.5 px-2.5 py-1 rounded-full neo-pill text-[10px] font-mono-tech font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm whitespace-nowrap">
                   <span
-                    className="w-2 h-2 rounded-full animate-pulse"
+                    className="w-2 h-2 rounded-full"
                     style={{ backgroundColor: effectiveAccent }}
                   />
                   <span>{statusLabel}</span>

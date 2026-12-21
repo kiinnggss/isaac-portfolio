@@ -214,7 +214,7 @@ export default function Home() {
             </div>
 
             <div className="px-4 py-2 rounded-full neo-console text-xs font-mono-tech flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span>Active Edge Node: Lagos</span>
             </div>
           </div>
