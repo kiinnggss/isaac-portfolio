@@ -2,6 +2,57 @@ import { type ProjectData } from "@/components/ui/ProjectModal";
 
 export const featuredProjects: ProjectData[] = [
   {
+    id: "ccna-workbench",
+    title: "CCNA Workbench: Browser Cisco Packet Tracer & 200-301 v1.1 Academy",
+    subtitle: "Full 31-device Cisco Packet Tracer simulator, 10 cable types, 7-layer OSI simulation mode, and interactive CCNA academy",
+    category: "Network Simulation & Interactive Learning PWA",
+    summary:
+      "An offline-first Progressive Web App fusing a full browser-native Cisco Packet Tracer simulator with an academic CCNA 200-301 v1.1 learning platform. Learners study network topologies, the 7-layer OSI model, VLANs, Rapid PVST+ v1.1 guards, OSPFv2, DHCP/DNS/HTTP services, Extended ACLs, Terraform, and AI in NetOps with inline Mastery Checkpoints, then tap straight from any lesson into Packet Tracer to wire 31 Cisco routers, switches, hubs, wireless APs, ASA firewalls, PCs, laptops, printers, and servers across 10 cable types and trace packets hop-by-hop.",
+    tags: [
+      "React 18",
+      "TypeScript",
+      "Vite PWA",
+      "Cisco Packet Tracer Engine",
+      "Cisco IOS CLI",
+      "OSI Simulation",
+      "CCNA 200-301 v1.1",
+      "Tailwind CSS",
+    ],
+    metrics: [
+      { label: "Packet Tracer", value: "31 Devices", detail: "Routers, switches, hubs, WLC, ASA, PCs, printers & servers" },
+      { label: "Cabling & Physics", value: "10 Cables", detail: "Console, straight, crossover, fiber, serial DCE/DTE & Wi-Fi" },
+      { label: "Exam Bank", value: "60 Items", detail: "Weighted 200-301 v1.1 timed mock + 9 guided labs" },
+    ],
+    highlights: [
+      "Full Cisco Packet Tracer device tray (Network Devices: Routers, Switches, Hubs, Wireless, Security, WAN; End Devices: Desktop PC, Laptop, Server, Printer, IP Phone, Tablet, Smartphone, TV) with 1:1 canvas dragging and pluggable hardware modules.",
+      "Authentic Physical power switches, Config GUI, stateful 10-mode Cisco IOS CLI, End Device Desktop (IP Config with live DHCP DORA, Command Prompt ping/tracert/arp, RS-232 Console Terminal, Web Browser), and Server-PT HTTP/DHCP/DNS services.",
+      "Realtime and Simulation Modes with animated PDU envelopes, protocol event filters, Capture/Forward stepping, and a 7-layer OSI Inbound/Outbound PDU header inspector.",
+      "Academic CCNA 200-301 v1.1 curriculum modeled on Cisco Skills for All and Brilliant/zyBooks with inline Check-Your-Understanding quizzes and one-tap deep links into 9 auto-graded Packet Tracer labs.",
+    ],
+    topology: [
+      "Packet Tracer Simulation Engine: Multi-hop L1-L7 path resolver enforcing cable pinouts, power states, VLAN isolation, gateway routing, ACL filtering, ARP caching, and DHCP DORA leases.",
+      "IOS CLI State Machine: 10 Cisco IOS execution modes with tab completion, context help, direct submode switching, and live running-config generation.",
+      "Offline PWA Delivery: Zero-backend Vite + Workbox service worker deployed on GitHub Pages with LocalStorage mastery persistence.",
+    ],
+    protocols: [
+      "IEEE 802.1Q VLAN tagging, Rapid PVST+ with v1.1 Root Guard, Loop Guard, and BPDU Guard",
+      "ARP resolution, ICMP Echo, DHCPv4 DORA, DNS A-records, HTTP/1.1 Server-PT",
+      "Single-area OSPFv2, Longest Prefix Match (LPM), Extended IPv4 ACLs, SSHv2, RESTCONF/NETCONF",
+    ],
+    cliSnippet: `! CCNA Workbench — Multi-Device Cisco IOS & Packet Tracer Lab
+enable
+configure terminal
+spanning-tree mode rapid-pvst
+spanning-tree vlan 1 priority 4096
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ spanning-tree guard root
+end`,
+    demoLink: "https://kiinnggss.github.io/ccna-workbench/",
+    codeLink: "https://github.com/kiinnggss/ccna-workbench",
+  },
+  {
     id: "frameread",
     title: "FrameRead: Offline-First Editorial PWA E-Reader",
     subtitle: "Direct EPUB/PDF engines, Living Story Bible X-Ray, Story Audiobook with vibe-matched soundtrack, and 3-tier scene visualization",
